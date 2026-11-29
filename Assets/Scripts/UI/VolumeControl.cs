@@ -14,6 +14,7 @@ public class VolumeControl : MonoBehaviour
 
     void Awake()
     {
+        AudioMixer.SetFloat("SFXPitch", _defaultPitch);
         TimescaleManager.OnTimeScaleChanged += TimescaleManager_OnTimeScaleChanged;
     }
 
@@ -110,6 +111,7 @@ public class VolumeControl : MonoBehaviour
     void TimescaleManager_OnTimeScaleChanged(float speed)
     {
         float newPitch = speed > 0 ? speed : _defaultPitch;
+        // TODO ? It makes more sense to change Main/Master's pitch and not bother altering pitches in MusicManager
         AudioMixer.SetFloat("SFXPitch", newPitch);
     }
 }

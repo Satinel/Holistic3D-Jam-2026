@@ -9560,6 +9560,9 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4ed6a9aaf18fa924c8d20aec1e04a306, type: 3}
   - {fileID: 8300000, guid: 68e366ff1181ee7488a7a758a1fb50aa, type: 3}
   - {fileID: 8300000, guid: 5489f60a8f134e1429d869a4a352e5ff, type: 3}
+  _popSFX: {fileID: 8300000, guid: d9363393df4b68b409d7cb8ca6454e0e, type: 3}
+  _defaultPitch: 1
+  _slowedPitch: 0.5
 --- !u!114 &4128515336638853484
 MonoBehaviour:
   m_ObjectHideFlags: 0

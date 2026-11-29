@@ -81,14 +81,4 @@ public class BarricadeTrap : Trap
     {
         Destroy(gameObject);
     }
-
-//     public void SufferAttack(Enemy attacker)
-//     {
-// GameObject marker = GameObject.CreatePrimitive(PrimitiveType.Cube);
-// marker.transform.position = transform.position;
-// marker.GetComponent<Collider>().enabled = false;
-//         // TODO Give Barricades a health value and have enemies destroy them after several attacks instead of instantly on contact
-// Debug.Log("Destroyed by " + attacker.name);
-//         Destroy(gameObject);
-//     }
 }

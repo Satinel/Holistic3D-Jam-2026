@@ -32,6 +32,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] AudioSource _audioSource;
     [Range(0, 1)][SerializeField] float _hurtVoiceChance, _deathVoiceChance;
     [SerializeField] AudioClip[] _hurtClips, _deathClips;
+    [SerializeField] AudioClip _popSFX;
+    [SerializeField] float _defaultPitch = 1f, _slowedPitch = 0.5f;
     Vector3 _desiredVelocity = new();
 
     bool _isRagdolled, _isCrushed, _isSquished, _isAttacking;
@@ -80,6 +82,9 @@ public class Enemy : MonoBehaviour
 
         _navAgent.speed = _currentMoveSpeed;
         _navAgent.acceleration = _acceleration;
+
+        _defaultPitch = _audioSource.pitch;
+        _slowedPitch = _defaultPitch * 0.5f;
     }
 
     void OnCollisionEnter(Collision collision)
@@ -387,7 +392,7 @@ public class Enemy : MonoBehaviour
     {
         RecoverFromSlow();
         _ragdollModel.transform.localScale = new(_ragdollModel.transform.localScale.x, _startingScaleY, _ragdollModel.transform.localScale.z);
-        // TODO : Maybe play Pop sound effect from 2D Princess here
+        _audioSource.PlayOneShot(_popSFX, 1);
         _isCrushed = false;
         if(!_isRagdolled && !_isSquished)
         {
@@ -425,7 +430,7 @@ public class Enemy : MonoBehaviour
     {
         RecoverFromSlow();
         _ragdollModel.transform.localScale = new(_startingScaleX, _ragdollModel.transform.localScale.y, _ragdollModel.transform.localScale.z);
-        // TODO : Maybe play Pop sound effect from 2D Princess here
+        _audioSource.PlayOneShot(_popSFX, 1);
         _isSquished = false;
         if(!_isRagdolled && !_isCrushed)
         {
@@ -439,7 +444,7 @@ public class Enemy : MonoBehaviour
         _currentMoveSpeed = _slowMoveSpeed;
         _animator.speed = 0.5f;
         _navAgent.speed = _currentMoveSpeed;
-        // TODO ? If enemies ever make noises or have voice lines, lower pitch by * 0.5f
+        _audioSource.pitch = _slowedPitch;
     }
 
     public void RecoverFromSlow()
@@ -447,7 +452,7 @@ public class Enemy : MonoBehaviour
         _currentMoveSpeed = _defaultMoveSpeed;
         _animator.speed = 1f;
         _navAgent.speed = _currentMoveSpeed;
-        // TODO ? If enemies ever make noises or have voice lines, restore pitch level which was lowered in Slow()
+        _audioSource.pitch = _defaultPitch;
     }
 
     void BreakArmor()

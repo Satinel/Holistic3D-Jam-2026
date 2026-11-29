@@ -355,7 +355,7 @@ public class PlayerController : MonoBehaviour
             _audioSource.PlayOneShot(_placeTrapSFX);
             _wallet.SpendMoney(_activeTrap.Cost);
             _activeTrap.CompletePurchase(_activeSocket);
-            // TODO : Add an animation (and a cool shader to make the trap appear through magical science)
+            // TODO : Add an animation
             return;
         }
 
