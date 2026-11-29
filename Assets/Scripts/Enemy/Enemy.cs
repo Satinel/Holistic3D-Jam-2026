@@ -29,6 +29,9 @@ public class Enemy : MonoBehaviour
     [SerializeField] Transform _leftHand, _rightHand;
     [SerializeField] Transform _leftBeam, _rightBeam;
     [SerializeField] NavMeshAgent _navAgent;
+    [SerializeField] AudioSource _audioSource;
+    [Range(0, 1)][SerializeField] float _hurtVoiceChance, _deathVoiceChance;
+    [SerializeField] AudioClip[] _hurtClips, _deathClips;
     Vector3 _desiredVelocity = new();
 
     bool _isRagdolled, _isCrushed, _isSquished, _isAttacking;
@@ -49,6 +52,8 @@ public class Enemy : MonoBehaviour
 
     void Awake()
     {
+        _health.OnLoseHealth += OnLoseHealth;
+        _health.OnInstantKill += OnInstantKill;
         _health.OnDeath += OnDeath;
         OnAnyEnemySpawned?.Invoke(this);
         Health.OnAnyHealthDeath += Health_OnAnyHealthDeath;
@@ -57,6 +62,8 @@ public class Enemy : MonoBehaviour
     void OnDestroy()
     {
         OnAnyEnemyDestroyed?.Invoke(this);
+        _health.OnLoseHealth -= OnLoseHealth;
+        _health.OnInstantKill -= OnInstantKill;
         _health.OnDeath -= OnDeath;
         Health.OnAnyHealthDeath -= Health_OnAnyHealthDeath;
     }
@@ -614,6 +621,26 @@ public class Enemy : MonoBehaviour
         if(_attackTarget && health == _attackTarget)
         {
             StopAttack();
+        }
+    }
+
+    void OnLoseHealth()
+    {
+        if(_audioSource.isPlaying) { return; }
+
+        if(UnityEngine.Random.value > _hurtVoiceChance)
+        {
+            _audioSource.PlayOneShot(_hurtClips[UnityEngine.Random.Range(0, _hurtClips.Length)]);
+        }
+    }
+
+    void OnInstantKill()
+    {
+        if(_audioSource.isPlaying) { return; }
+
+        if(UnityEngine.Random.value > _deathVoiceChance)
+        {
+            _audioSource.PlayOneShot(_deathClips[UnityEngine.Random.Range(0, _deathClips.Length)]);
         }
     }
 

@@ -5,7 +5,7 @@ public class Health : MonoBehaviour
 {
     public static event Action<Health> OnAnyHealthDeath;
 
-    public event Action OnLoseHealth;
+    public event Action OnLoseHealth, OnInstantKill;
     // public event Action<Vector3, float> OnKnockBack;
     public event Action OnDeath;
     public event Action<int, int> OnHealthChanged;
@@ -132,6 +132,7 @@ public class Health : MonoBehaviour
     {
         if(IsPlayer) { return; }    // This should only be called by things which instantly kill enemies, never the player
 
+        OnInstantKill?.Invoke();
         HandleDeath();
     }
 }
