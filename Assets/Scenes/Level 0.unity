@@ -2491,7 +2491,6 @@ MonoBehaviour:
   - {fileID: 1774997001}
   - {fileID: 1774997002}
   - {fileID: 1774997003}
-  - {fileID: 0}
   - {fileID: 1794069624}
   - {fileID: 1098315365}
   - {fileID: 1960037364}
@@ -2508,7 +2507,6 @@ MonoBehaviour:
   - {fileID: 462379919}
   - {fileID: 462379918}
   - {fileID: 462379917}
-  - {fileID: 0}
   _wait: 0.1
 --- !u!1001 &690405796
 PrefabInstance:
