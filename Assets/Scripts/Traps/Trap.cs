@@ -25,15 +25,17 @@ public class Trap : MonoBehaviour
 
     public int Damage { get; protected set; } = 5;
     protected TrapSocket _trapSocket;
-    protected bool _hasSpawned;
+    protected bool _hasSpawned, _audioIsPaused;
 
     protected virtual void Awake()
     {
+        TimescaleManager.OnTimeScaleChanged += TimescaleManager_OnTimeScaleChanged;
         LevelManager.OnWaveStarted += LevelManager_OnWaveStarted;
     }
 
     protected virtual void OnDestroy()
     {
+        TimescaleManager.OnTimeScaleChanged -= TimescaleManager_OnTimeScaleChanged;
         LevelManager.OnWaveStarted -= LevelManager_OnWaveStarted;
     }
 
@@ -55,6 +57,22 @@ public class Trap : MonoBehaviour
     public virtual void SetHasSpawned(bool hasSpawned)
     {
         _hasSpawned = hasSpawned;
+    }
+
+    protected void TimescaleManager_OnTimeScaleChanged(float speed)
+    {
+        if(!_audioSource) { return; }
+
+        if(speed == 0 && _audioSource.isPlaying)
+        {
+            _audioSource.Pause();
+            _audioIsPaused = true;
+        }
+        else if(speed > 0 && _audioIsPaused)
+        {
+            _audioSource.UnPause();
+            _audioIsPaused = false;
+        }
     }
 
     protected virtual void LevelManager_OnWaveStarted(){}
