@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Item : MonoBehaviour
 {
-    public event Action OnItemUsed;
+    public event Action OnItemUsed, OnItemSlotSet;
 
     [field:SerializeField] public bool IsTrap { get; protected set; }
     [field:SerializeField] public bool IsUnlocked { get; protected set; }
@@ -34,6 +34,7 @@ public class Item : MonoBehaviour
     public void SetItemSlot(int newSlot)
     {
         Slot = newSlot;
+        OnItemSlotSet?.Invoke();
     }
 
     public void SetWasUsed(bool wasUsed)

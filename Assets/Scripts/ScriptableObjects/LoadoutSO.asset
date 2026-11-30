@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80c2f9e670bea2f4b9fc86423f25764b, type: 3}
   m_Name: LoadoutSO
   m_EditorClassIdentifier: Assembly-CSharp::LoadoutSO
-  <Slot0>k__BackingField: 0
+  <Slot0>k__BackingField: -1
   <Slot1>k__BackingField: -1
   <Slot2>k__BackingField: -1
   <Slot3>k__BackingField: -1

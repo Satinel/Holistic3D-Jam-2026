@@ -106,6 +106,7 @@ public class Inventory : MonoBehaviour
         {
             _selectedItems.Clear();
             _selectedItems.Insert(0, _unlockedItems[0]);
+            _itemUIs[0].ToggleSelectedImage(true);
             OnLoadoutChanged?.Invoke(_selectedItems.ToArray());
         }
     }
@@ -171,6 +172,7 @@ public class Inventory : MonoBehaviour
             }
 
             int changedSlot = itemUI.Item.Slot;
+            itemUI.ToggleSelectedImage(false);
 
             _selectedItems.RemoveAt(changedSlot);
             for(int i = changedSlot; i < _selectedItems.Count; i++)

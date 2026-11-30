@@ -12,7 +12,7 @@ public class InventoryItemUI : MonoBehaviour, ISelectHandler, IPointerEnterHandl
 
     [field:SerializeField] public Button Button { get; private set; }
 
-    [SerializeField] Image _icon, _lockedImage;
+    [SerializeField] Image _icon, _lockedImage, _selectedImage;
     [SerializeField] TextMeshProUGUI _nameText, _costText;
     [SerializeField] Color _trapColor, _baseColor;
 
@@ -25,12 +25,18 @@ public class InventoryItemUI : MonoBehaviour, ISelectHandler, IPointerEnterHandl
         if(_item)
         {
             _item.OnItemUsed -= Item_OnItemUsed;
+            _item.OnItemSlotSet -= Item_OnItemSlotSet;
         }
     }
 
     public void ToggleItem()
     {
         OnAnyItemButtonPressed?.Invoke(this);
+    }
+
+    public void ToggleSelectedImage(bool isSelected)
+    {
+        _selectedImage.enabled = isSelected;
     }
 
     public void Initialize(Item item, int index)
@@ -42,6 +48,7 @@ public class InventoryItemUI : MonoBehaviour, ISelectHandler, IPointerEnterHandl
         _costText.text = _item.Cost <= 0 ? string.Empty : _item.Cost.ToString();
         _costText.color = _item.IsTrap ? _trapColor : _baseColor;
         _item.OnItemUsed += Item_OnItemUsed;
+        _item.OnItemSlotSet += Item_OnItemSlotSet;
     }
 
     void Item_OnItemUsed()
@@ -50,6 +57,11 @@ public class InventoryItemUI : MonoBehaviour, ISelectHandler, IPointerEnterHandl
         {
             _lockedImage.enabled = true;
         }
+    }
+
+    void Item_OnItemSlotSet()
+    {
+        ToggleSelectedImage(true);
     }
 
     public void SetButtonNavigation(Button up, Button down, Button left, Button right)
@@ -78,5 +90,4 @@ public class InventoryItemUI : MonoBehaviour, ISelectHandler, IPointerEnterHandl
     {
         OnAnyItemButtonPointedTo?.Invoke(_item, false);
     }
-    // TODO : Update appearance (highlight, locked/checked icon) based on if in hotbar and if .Item.WasUsed
 }
