@@ -130,9 +130,10 @@ public class Health : MonoBehaviour
 
     public void Kill()
     {
+        if(_isDead) { return; }
         if(IsPlayer) { return; }    // This should only be called by things which instantly kill enemies, never the player
 
-        OnInstantKill?.Invoke();
         HandleDeath();
+        OnInstantKill?.Invoke();
     }
 }

@@ -36,7 +36,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] float _defaultPitch = 1f, _slowedPitch = 0.5f;
     Vector3 _desiredVelocity = new();
 
-    bool _isRagdolled, _isCrushed, _isSquished, _isAttacking;
+    bool _isRagdolled, _isCrushed, _isSquished, _isAttacking, _audioIsPaused;
     int _waypointIndex = 0;
     float _currentMoveSpeed, _defaultMoveSpeed, _slowMoveSpeed;
     float _ragddollTimer, _ragdollDuration, _crushedTimer, _startingScaleY, _squishedTimer, _startingScaleX, _stuckTimer;
@@ -59,6 +59,7 @@ public class Enemy : MonoBehaviour
         _health.OnDeath += OnDeath;
         OnAnyEnemySpawned?.Invoke(this);
         Health.OnAnyHealthDeath += Health_OnAnyHealthDeath;
+        TimescaleManager.OnTimeScaleChanged += TimescaleManager_OnTimeScaleChanged;
     }
 
     void OnDestroy()
@@ -68,6 +69,7 @@ public class Enemy : MonoBehaviour
         _health.OnInstantKill -= OnInstantKill;
         _health.OnDeath -= OnDeath;
         Health.OnAnyHealthDeath -= Health_OnAnyHealthDeath;
+        TimescaleManager.OnTimeScaleChanged -= TimescaleManager_OnTimeScaleChanged;
     }
 
     void Start()
@@ -629,13 +631,28 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    void TimescaleManager_OnTimeScaleChanged(float speed)
+    {
+        if(speed == 0 && _audioSource.isPlaying)
+        {
+            _audioSource.Pause();
+            _audioIsPaused = true;
+        }
+        else if(speed > 0 && _audioIsPaused)
+        {
+            _audioSource.UnPause();
+            _audioIsPaused = false;
+        }
+    }
+
     void OnLoseHealth()
     {
         if(_audioSource.isPlaying) { return; }
 
-        if(UnityEngine.Random.value > _hurtVoiceChance)
+        if(UnityEngine.Random.value < _hurtVoiceChance)
         {
-            _audioSource.PlayOneShot(_hurtClips[UnityEngine.Random.Range(0, _hurtClips.Length)]);
+            _audioSource.clip = _hurtClips[UnityEngine.Random.Range(0, _hurtClips.Length)];
+            _audioSource.Play();
         }
     }
 
@@ -643,9 +660,10 @@ public class Enemy : MonoBehaviour
     {
         if(_audioSource.isPlaying) { return; }
 
-        if(UnityEngine.Random.value > _deathVoiceChance)
+        if(UnityEngine.Random.value < _deathVoiceChance)
         {
-            _audioSource.PlayOneShot(_deathClips[UnityEngine.Random.Range(0, _deathClips.Length)]);
+            _audioSource.clip = _deathClips[UnityEngine.Random.Range(0, _deathClips.Length)];
+            _audioSource.Play();
         }
     }
 

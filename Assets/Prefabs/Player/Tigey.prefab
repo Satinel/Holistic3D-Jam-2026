@@ -68,7 +68,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tigey
   _moneyValue: 100
-  _floatingTextPrefab: {fileID: 165850438541052818, guid: 3972ce5c8e4eb554ea09bbdc7f54a8af, type: 3}
+  _tigeyTextPrefab: {fileID: 6814146423310553551, guid: 8517c1fc39e4bcb4aa53d819666dd67a, type: 3}
 --- !u!1 &6314945238863242060
 GameObject:
   m_ObjectHideFlags: 0
