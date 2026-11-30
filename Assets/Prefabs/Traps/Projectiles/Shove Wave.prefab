@@ -283,7 +283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Wave
   <Rigidbody>k__BackingField: {fileID: 4076351397142989828}
   _damage: 10
-  _destructionDelay: 30
+  _destructionDelay: 7.5
   _ragdollDuration: 5
   _particlesPrefab: {fileID: 7506962589691023094, guid: e7343040fe648c64c98e76088c8418d3, type: 3}
   _hitSFX:
