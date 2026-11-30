@@ -30,8 +30,8 @@ public class Enemy : MonoBehaviour
     [SerializeField] Transform _leftBeam, _rightBeam;
     [SerializeField] NavMeshAgent _navAgent;
     [SerializeField] AudioSource _audioSource;
-    [Range(0, 1)][SerializeField] float _hurtVoiceChance, _deathVoiceChance;
-    [SerializeField] AudioClip[] _hurtClips, _deathClips;
+    [Range(0, 1)][SerializeField] float _deathVoiceChance;
+    [SerializeField] AudioClip[] _deathClips;
     [SerializeField] AudioClip _popSFX;
     [SerializeField] float _defaultPitch = 1f, _slowedPitch = 0.5f;
     Vector3 _desiredVelocity = new();
@@ -54,7 +54,6 @@ public class Enemy : MonoBehaviour
 
     void Awake()
     {
-        _health.OnLoseHealth += OnLoseHealth;
         _health.OnInstantKill += OnInstantKill;
         _health.OnDeath += OnDeath;
         OnAnyEnemySpawned?.Invoke(this);
@@ -65,7 +64,6 @@ public class Enemy : MonoBehaviour
     void OnDestroy()
     {
         OnAnyEnemyDestroyed?.Invoke(this);
-        _health.OnLoseHealth -= OnLoseHealth;
         _health.OnInstantKill -= OnInstantKill;
         _health.OnDeath -= OnDeath;
         Health.OnAnyHealthDeath -= Health_OnAnyHealthDeath;
@@ -645,16 +643,16 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    void OnLoseHealth()
-    {
-        if(_audioSource.isPlaying) { return; }
+    // void OnLoseHealth()
+    // {
+    //     if(_audioSource.isPlaying) { return; }
 
-        if(UnityEngine.Random.value < _hurtVoiceChance)
-        {
-            _audioSource.clip = _hurtClips[UnityEngine.Random.Range(0, _hurtClips.Length)];
-            _audioSource.Play();
-        }
-    }
+    //     if(UnityEngine.Random.value < _hurtVoiceChance)
+    //     {
+    //         _audioSource.clip = _hurtClips[UnityEngine.Random.Range(0, _hurtClips.Length)];
+    //         _audioSource.Play();
+    //     }
+    // }
 
     void OnInstantKill()
     {

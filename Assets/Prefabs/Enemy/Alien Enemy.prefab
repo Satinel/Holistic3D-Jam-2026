@@ -9547,19 +9547,20 @@ MonoBehaviour:
   _hurtVoiceChance: 0.15
   _deathVoiceChance: 0.05
   _hurtClips:
-  - {fileID: 8300000, guid: 66414d1906e4b56468367ae55322d07c, type: 3}
-  - {fileID: 8300000, guid: e34271d790f9ae04b9a2267c67f7e747, type: 3}
-  - {fileID: 8300000, guid: 14db2574ead700d46aa0bfe121599831, type: 3}
-  - {fileID: 8300000, guid: 084bb593d5544cf48a404a5f3570e679, type: 3}
-  - {fileID: 8300000, guid: 56318ea299be6b249bcd17dfd1f7c691, type: 3}
-  - {fileID: 8300000, guid: b66e39cd7766d1640b721131f6d3012d, type: 3}
-  - {fileID: 8300000, guid: 25a0d267cd086894fa2d572c45da1936, type: 3}
-  - {fileID: 8300000, guid: 73a2a2a3b7b10e949a8b86daf46edad2, type: 3}
-  - {fileID: 8300000, guid: ebec08434b4778b4fbd6d9f28ee6cdc4, type: 3}
+  - {fileID: 8300000, guid: 9985ec282dcaad44bad22c3adea8399f, type: 3}
+  - {fileID: 8300000, guid: aa88ebc1c628a5141bda2f154f775a73, type: 3}
+  - {fileID: 8300000, guid: 1145208cf7420eb4d8d616554a170eb3, type: 3}
+  - {fileID: 8300000, guid: 501d7bc810479eb40860058f0c6def10, type: 3}
+  - {fileID: 8300000, guid: a93e1e88d91e9ea4c82badfbb60a4767, type: 3}
+  - {fileID: 8300000, guid: 4c8f70ad42b925b4499f581349600bbd, type: 3}
+  - {fileID: 8300000, guid: 7b3431995aac78140958f5dd2baa58f6, type: 3}
+  - {fileID: 8300000, guid: 5c8cd7b27d15eb240b8dd7c5090c9352, type: 3}
+  - {fileID: 8300000, guid: 9245af74bcb8031409518a9a140516e1, type: 3}
   _deathClips:
   - {fileID: 8300000, guid: 4ed6a9aaf18fa924c8d20aec1e04a306, type: 3}
   - {fileID: 8300000, guid: 68e366ff1181ee7488a7a758a1fb50aa, type: 3}
-  - {fileID: 8300000, guid: 5489f60a8f134e1429d869a4a352e5ff, type: 3}
+  - {fileID: 8300000, guid: ed5973731d5c7a645b34368c23a34738, type: 3}
+  - {fileID: 8300000, guid: a27e2ba4ef70b6849a6f90d54ee2ecbf, type: 3}
   _popSFX: {fileID: 8300000, guid: d9363393df4b68b409d7cb8ca6454e0e, type: 3}
   _defaultPitch: 1
   _slowedPitch: 0.5
